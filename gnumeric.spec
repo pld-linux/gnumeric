@@ -18,15 +18,14 @@ Summary(ru.UTF-8):	Электронные таблицы для GNOME
 Summary(uk.UTF-8):	Електронні таблиці для GNOME
 Summary(zh_CN.UTF-8):	Linux下的Excel -- GNOME电子表格
 Name:		gnumeric
-Version:	1.12.62
+Version:	1.12.63
 Release:	1
 Epoch:		1
 License:	GPL v2+
 Group:		X11/Applications
 Source0:	https://download.gnome.org/sources/gnumeric/1.12/%{name}-%{version}.tar.xz
-# Source0-md5:	b9bf7945054b33f5ac7db9b101c9c79a
+# Source0-md5:	dafa4f2096108f80297a84e09b1c52c6
 Patch0:		%{name}-gnomedb.patch
-Patch1:		%{name}-psiconv.patch
 URL:		http://www.gnumeric.org/
 BuildRequires:	autoconf >= 2.54
 BuildRequires:	automake
@@ -69,7 +68,7 @@ BuildRequires:	xz
 BuildRequires:	yelp-tools
 BuildRequires:	zlib-devel
 Requires(post,postun):	desktop-file-utils
-Requires:	libspreadsheet = %{epoch}:%{version}-%{release}
+Requires:	libspreadsheet%{?_isa} = %{epoch}:%{version}-%{release}
 %if %{without gda}
 Obsoletes:	gnumeric-plugin-gdaif < 1:%{version}
 %endif
@@ -113,12 +112,12 @@ Gnumeric - це програма електронних таблиць для GN
 Summary:	libspreadsheet library
 Summary(pl.UTF-8):	Biblioteka libspreadsheet
 Group:		Libraries
-Requires:	glib2 >= 1:2.40.0
-Requires:	gtk+3 >= 3.20.0
-Requires:	libgoffice >= 0.10.61
-Requires:	libgsf >= 1.14.45
-Requires:	libxml2 >= 1:2.6.26
-Requires:	pango >= 1:1.46.0
+Requires:	glib2%{?_isa} >= 1:2.40.0
+Requires:	gtk+3%{?_isa} >= 3.20.0
+Requires:	libgoffice%{?_isa} >= 0.10.61
+Requires:	libgsf%{?_isa} >= 1.14.45
+Requires:	libxml2%{?_isa} >= 1:2.6.26
+Requires:	pango%{?_isa} >= 1:1.46.0
 
 %description -n libspreadsheet
 libspreadsheet library.
@@ -130,12 +129,12 @@ Biblioteka libspreadsheet.
 Summary:	Header files for libspreadsheet library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki libspreadsheet
 Group:		Development/Libraries
-Requires:	libspreadsheet = %{epoch}:%{version}-%{release}
-Requires:	glib2-devel >= 1:2.40.0
-Requires:	gtk+3-devel >= 3.20.0
-Requires:	libgoffice-devel >= 0.10.61
-Requires:	libgsf-devel >= 1.14.45
-Requires:	libxml2-devel >= 1:2.6.26
+Requires:	libspreadsheet%{?_isa} = %{epoch}:%{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 1:2.40.0
+Requires:	gtk+3-devel%{?_isa} >= 3.20.0
+Requires:	libgoffice-devel%{?_isa} >= 0.10.61
+Requires:	libgsf-devel%{?_isa} >= 1.14.45
+Requires:	libxml2-devel%{?_isa} >= 1:2.6.26
 
 %description -n libspreadsheet-devel
 This is the package containing the header files for libspreadsheet
@@ -150,7 +149,7 @@ Ten pakiet zawiera pliki nagłówkowe biblioteki libspreadsheet.
 Summary:	Applix plugin
 Summary(pl.UTF-8):	Wtyczka Applix
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-applix
 Imports Applix 4.[234] spreadsheets.
@@ -163,7 +162,7 @@ Importuje arkusze Applix w wersjach 4.[234].
 Summary:	Data Interchange Format plugin
 Summary(pl.UTF-8):	Wtyczka Data Interchange Format
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-dif
 Reads and writes information stored in the Data Interchange Format
@@ -178,7 +177,7 @@ Odczytuje i zapisuje informacje w uniwersalnym formacie wymiany danych
 Summary:	MS Excel (tm) plugin
 Summary(pl.UTF-8):	Wtyczka MS Excel (tm)
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-excel
 Imports/exports MS Excel (tm) files.
@@ -191,7 +190,7 @@ Importuje/eksporuje pliki MS Excel (tm).
 Summary:	GLPK plugin
 Summary(pl.UTF-8):	Wtyczka GLPK
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-glpk
 Imports/exports GLPK files.
@@ -204,7 +203,7 @@ Importuje/eksporuje pliki GLPK.
 Summary:	HTML plugin
 Summary(pl.UTF-8):	Wtyczka HTML
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-html
 Imports/exports of HTML, TeX, DVI and roff formats.
@@ -217,7 +216,7 @@ Importuje/eksportuje formaty HTML, TeX, DVI i roff.
 Summary:	Lotus 123 plugin
 Summary(pl.UTF-8):	Wtyczka Lotus 123
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-lotus123
 Imports Lotus 123 files.
@@ -230,7 +229,7 @@ Importuje pliki Lotusa 123.
 Summary:	lpsolve plugin
 Summary(pl.UTF-8):	Wtyczka lpsolve
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-lpsolve
 Imports lpsolve files.
@@ -243,7 +242,7 @@ Importuje pliki lpsolve.
 Summary:	nlsolve plugin
 Summary(pl.UTF-8):	Wtyczka nlsolve
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-nlsolve
 Imports nlsolve files.
@@ -256,7 +255,7 @@ Importuje pliki nlsolve.
 Summary:	GNU Oleo plugin
 Summary(pl.UTF-8):	Wtyczka GNU Oleo
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-gnuoleo
 Imports GNU Oleo documents.
@@ -269,7 +268,7 @@ Importuje dokumenty GNU Oleo.
 Summary:	OpenOffice.org plugin
 Summary(pl.UTF-8):	Wtyczka OpenOffice.org
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-openoffice
 Imports/exports OpenOffice.org/StarOffice spreadsheets.
@@ -282,7 +281,7 @@ Importuje/eksportuje arkusze OpenOffice.org/StarOffice.
 Summary:	Paradox plugin
 Summary(pl.UTF-8):	Wtyczka Paradox
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-paradox
 Imports Paradox files.
@@ -295,7 +294,7 @@ Importuje pliki w formacie Paradoxa.
 Summary:	Plan Perfect plugin
 Summary(pl.UTF-8):	Wtyczka Plan Perfect
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-planperfect
 Imports Plan Perfect formatted documents.
@@ -308,7 +307,7 @@ Importuje dokumenty w formacie Plan Perfect.
 Summary:	Psiconv plugin
 Summary(pl.UTF-8):	Wtyczka Psiconv
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-psiconv
 Imports Psion 5 series Sheet files.
@@ -321,7 +320,7 @@ Importuje pliki arkuszy Psion serii 5.
 Summary:	Quattro Pro(tm) plugin
 Summary(pl.UTF-8):	Wtyczka Quattro Pro(tm)
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-qpro
 Imports Quattro Pro (tm) files.
@@ -334,7 +333,7 @@ Importuje pliki Quattro Pro (tm).
 Summary:	SC/XSpread plugin
 Summary(pl.UTF-8):	Wtyczka SC/XSpread
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-sc
 Imports SC/XSpread files.
@@ -347,7 +346,7 @@ Importuje pliki SC/XSpread.
 Summary:	MultiPlan (SYLK) plugin
 Summary(pl.UTF-8):	Wtyczka MultiPlan (SYLK)
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-sylk
 Imports MultiPlan (SYLK) files.
@@ -360,7 +359,7 @@ Importuje pliki MultiPlan (SYLK).
 Summary:	XBase plugin
 Summary(pl.UTF-8):	Wtyczka Xbase
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-xbase
 Imports Xbase files.
@@ -374,7 +373,7 @@ Importuje pliki XBase.
 Summary:	Database plugin
 Summary(pl.UTF-8):	Wtyczka baz danych
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-gdaif
 Database functions for retrieval of data from a database.
@@ -387,8 +386,8 @@ Funkcje bazodanowe, pozwalające na pobieranie danych z baz danych.
 Summary:	GNOME DB plugin
 Summary(pl.UTF-8):	Wtyczka GNOME DB
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
-Requires:	gnumeric-plugin-gdaif
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
+Requires:	gnumeric-plugin-gdaif%{?_isa} = %{epoch}:%{version}-%{release}
 Requires:	/usr/bin/gnome-database-properties-4.0
 
 %description plugin-gnomedb
@@ -402,7 +401,7 @@ Interfejs Gnumerica do narzędzia konfiguracyjnego GNOME DB.
 Summary:	Sample plugins
 Summary(pl.UTF-8):	Przykładowe wtyczki
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-sample
 Sample database and UI plugins.
@@ -416,7 +415,7 @@ Przykładowe wtyczki bazy danych oraz interfejsu użytkownika.
 Summary:	Perl plugin
 Summary(pl.UTF-8):	Wtyczka Perla
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-perl
 Sample Perl plugin providing some (useless) functions.
@@ -430,7 +429,7 @@ funkcji.
 Summary:	Python plugin
 Summary(pl.UTF-8):	Wtyczka Pythona
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 Requires:	python3-modules >= 1:3.2
 
 %description plugin-python
@@ -445,10 +444,10 @@ funkcji.
 Summary:	Gnumeric plugin for goffice
 Summary(pl.UTF-8):	Wtyczka dla goffice
 Group:		X11/Applications
-Requires:	%{name} = %{epoch}:%{version}-%{release}
-Requires:	libgoffice >= 0.10.61
-Requires:	libgsf >= 1.14.45
-Requires:	libspreadsheet = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
+Requires:	libgoffice%{?_isa} >= 0.10.61
+Requires:	libgsf%{?_isa} >= 1.14.45
+Requires:	libspreadsheet%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description plugin-goffice
 Gnumeric plugin for goffice.
@@ -461,7 +460,6 @@ Wtyczka dla goffice.
 # actually libgnomedb is not required to build gnomedb plugin
 # ... but it expects gnome-database-properties-4.0 tool, which no longer exists
 #patch -P0 -p1
-%patch -P1 -p1
 
 %build
 %{__glib_gettextize}
